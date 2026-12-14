@@ -1,8 +1,6 @@
 # FiveM vRPex
 
 [![CI](https://github.com/arturviannaa/fivem-vrpex/actions/workflows/ci.yml/badge.svg)](https://github.com/arturviannaa/fivem-vrpex/actions/workflows/ci.yml)
-[![VS Code Marketplace](https://img.shields.io/visual-studio-marketplace/v/automobilisrp.fivem-vrpex?label=Marketplace)](https://marketplace.visualstudio.com/items?itemName=automobilisrp.fivem-vrpex)
-[![Open VSX](https://img.shields.io/open-vsx/v/automobilisrp/fivem-vrpex?label=Open%20VSX)](https://open-vsx.org/extension/automobilisrp/fivem-vrpex)
 
 Kit para desenvolver resources **FiveM com vRPex** no VS Code. Funciona em qualquer base vRPex (creative, unity, forks próprios): a extensão **lê o core `vrp` do seu workspace** e tira as assinaturas reais de `vRP.*`, `vRPclient.*` e de todos os Tunnel/Proxy dos seus resources. Sem o core no workspace, usa a documentação embutida do vRPex padrão.
 
