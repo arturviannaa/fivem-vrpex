@@ -36,13 +36,19 @@ jobs:
       - name: Publicar no VS Code Marketplace (Trusted Publishing)
         run: npx vsce publish --oidc --packagePath *.vsix
 
-      - name: Publicar no Open VSX
-        if: env.OVSX_PAT != ''
-        run: npx ovsx publish *.vsix
-
       - name: Release no GitHub com o .vsix
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           NOTES="$(awk -v v="## ${GITHUB_REF_NAME#v}" 'index($0, v)==1{f=1;next} /^## /{if(f)exit} f' CHANGELOG.md)"
           gh release create "$GITHUB_REF_NAME" *.vsix --title "$GITHUB_REF_NAME" --notes "${NOTES:-Veja o CHANGELOG.md}"
+
+      # 1ª versão: secret OVSX_PAT (o Open VSX exige token na primeira publicação).
+      # Depois: Trusted Publisher em open-vsx.org (sem token) e o secret pode ser apagado.
+      - name: Publicar no Open VSX
+        run: |
+          if [ -n "$OVSX_PAT" ]; then
+            npx ovsx publish *.vsix -p "$OVSX_PAT"
+          else
+            npx ovsx publish *.vsix --trusted-publishing
+          fi
