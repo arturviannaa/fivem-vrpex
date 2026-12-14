@@ -3,7 +3,7 @@
   "displayName": "FiveM vRPex",
   "description": "Kit completo para FiveM com vRPex: snippets, fxmanifest, Tunnel/Proxy cliente↔servidor, ir para definição, autocompletar, lint de segurança (eventos hostis), árvore de resources, gerador de resources e tipos para o Lua LS.",
   "version": "1.0.0",
-  "publisher": "automobilisrp",
+  "publisher": "viannadev",
   "license": "MIT",
   "author": {
     "name": "AutomobilisRP"

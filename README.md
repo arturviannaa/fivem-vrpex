@@ -93,7 +93,7 @@ Liga as regras `bridge-only`, `tunnel-in-project` e `net-event-in-project`, o mo
 | `vrpex.codeLens` | `true` |
 
 ## Instalar
-- **VS Code:** procure **FiveM vRPex** na aba Extensões, ou `code --install-extension automobilisrp.fivem-vrpex`.
+- **VS Code:** procure **FiveM vRPex** na aba Extensões, ou `code --install-extension viannadev.fivem-vrpex`.
 - **Cursor, VSCodium, Windsurf:** a extensão está no **Open VSX**, que esses editores usam: procure **FiveM vRPex** na aba Extensões.
 - **À mão:** baixe o `.vsix` em [Releases](https://github.com/arturviannaa/fivem-vrpex/releases) e use *Extensões → ... → Instalar do VSIX*.
 
