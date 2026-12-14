@@ -1,0 +1,64 @@
+{
+  "NUI: fetch para o Lua": {
+    "prefix": [
+      "nui-fetch",
+      "fetchnui"
+    ],
+    "description": "POST para RegisterNUICallback",
+    "body": [
+      "fetch(`https://${GetParentResourceName()}/${1:nome}`, {",
+      "  method: 'POST',",
+      "  headers: { 'Content-Type': 'application/json; charset=UTF-8' },",
+      "  body: JSON.stringify({ $2 }),",
+      "}).then((r) => r.json()).then((res) => {",
+      "  $0",
+      "});"
+    ]
+  },
+  "NUI: função post": {
+    "prefix": [
+      "nui-post",
+      "postnui"
+    ],
+    "description": "Helper post(name, data)",
+    "body": [
+      "const resource = typeof GetParentResourceName === 'function' ? GetParentResourceName() : '${1:resource}';",
+      "",
+      "async function post(name, data = {}) {",
+      "  const r = await fetch(`https://${resource}/${name}`, {",
+      "    method: 'POST',",
+      "    headers: { 'Content-Type': 'application/json; charset=UTF-8' },",
+      "    body: JSON.stringify(data),",
+      "  });",
+      "  return r.json().catch(() => ({}));",
+      "}"
+    ]
+  },
+  "NUI: ouvir SendNUIMessage": {
+    "prefix": [
+      "nui-listener",
+      "nuimessage"
+    ],
+    "description": "window message listener",
+    "body": [
+      "window.addEventListener('message', ({ data }) => {",
+      "  switch (data.action) {",
+      "    case '${1:open}':",
+      "      $0",
+      "      break;",
+      "    case '${2:close}':",
+      "      break;",
+      "  }",
+      "});"
+    ]
+  },
+  "NUI: fechar no ESC": {
+    "prefix": "nui-escape",
+    "description": "ESC chama o callback de fechar",
+    "body": [
+      "document.addEventListener('keydown', (e) => {",
+      "  if (e.key === 'Escape') post('${1:close}');",
+      "});"
+    ]
+  }
+}

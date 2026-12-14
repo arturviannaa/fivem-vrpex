@@ -1,0 +1,36 @@
+name: Bug
+description: Algo não funciona como deveria
+labels: [bug]
+body:
+  - type: textarea
+    id: oque
+    attributes:
+      label: O que aconteceu?
+      description: E o que você esperava que acontecesse.
+    validations:
+      required: true
+  - type: textarea
+    id: codigo
+    attributes:
+      label: Trecho de código / fxmanifest
+      description: O menor exemplo que reproduz (sem dados do seu servidor).
+      render: lua
+  - type: input
+    id: versoes
+    attributes:
+      label: Versões
+      description: Extensão, VS Code (ou Cursor/VSCodium) e sistema.
+      placeholder: FiveM vRPex 1.0.0 · VS Code 1.95 · Windows 11
+    validations:
+      required: true
+  - type: input
+    id: base
+    attributes:
+      label: Base vRPex
+      description: Creative, Unity, Summerz, própria...
+  - type: textarea
+    id: log
+    attributes:
+      label: Saída "vRPex"
+      description: Painel Saída (Ctrl+Shift+U) → vRPex.
+      render: text

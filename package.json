@@ -1,0 +1,626 @@
+{
+  "name": "fivem-vrpex",
+  "displayName": "FiveM vRPex",
+  "description": "Kit completo para FiveM com vRPex: snippets, fxmanifest, Tunnel/Proxy cliente↔servidor, ir para definição, autocompletar, lint de segurança (eventos hostis), árvore de resources, gerador de resources e tipos para o Lua LS.",
+  "version": "1.0.0",
+  "publisher": "automobilisrp",
+  "license": "MIT",
+  "author": {
+    "name": "AutomobilisRP"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/arturviannaa/fivem-vrpex.git"
+  },
+  "bugs": {
+    "url": "https://github.com/arturviannaa/fivem-vrpex/issues"
+  },
+  "homepage": "https://github.com/arturviannaa/fivem-vrpex#readme",
+  "galleryBanner": {
+    "color": "#1c1f33",
+    "theme": "dark"
+  },
+  "qna": "marketplace",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Snippets",
+    "Programming Languages",
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "fivem",
+    "vrp",
+    "vrpex",
+    "lua",
+    "cfx",
+    "fxmanifest",
+    "tunnel",
+    "proxy",
+    "gta5"
+  ],
+  "icon": "media/icon.png",
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:lua",
+    "workspaceContains:**/fxmanifest.lua",
+    "workspaceContains:**/__resource.lua"
+  ],
+  "contributes": {
+    "snippets": [
+      {
+        "language": "lua",
+        "path": "./snippets/lua.json"
+      },
+      {
+        "language": "lua",
+        "path": "./snippets/fxmanifest.json"
+      },
+      {
+        "language": "javascript",
+        "path": "./snippets/nui.json"
+      },
+      {
+        "language": "typescript",
+        "path": "./snippets/nui.json"
+      },
+      {
+        "language": "javascriptreact",
+        "path": "./snippets/nui.json"
+      },
+      {
+        "language": "typescriptreact",
+        "path": "./snippets/nui.json"
+      },
+      {
+        "language": "svelte",
+        "path": "./snippets/nui.json"
+      },
+      {
+        "language": "vue",
+        "path": "./snippets/nui.json"
+      },
+      {
+        "language": "html",
+        "path": "./snippets/nui.json"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "vrpex",
+          "title": "vRPex",
+          "icon": "media/vrpex.svg"
+        }
+      ]
+    },
+    "views": {
+      "vrpex": [
+        {
+          "id": "vrpexResources",
+          "name": "Resources"
+        },
+        {
+          "id": "vrpexNetwork",
+          "name": "Rede (eventos, Tunnel, RPC)"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "vrpexResources",
+        "contents": "Nenhum resource (fxmanifest.lua) encontrado neste workspace.\n[Criar resource vRPex](command:vrpex.newResource)"
+      }
+    ],
+    "commands": [
+      {
+        "command": "vrpex.newResource",
+        "title": "Novo resource",
+        "category": "vRPex",
+        "icon": "$(add)"
+      },
+      {
+        "command": "vrpex.newScript",
+        "title": "Novo script (cliente/servidor/shared)",
+        "category": "vRPex"
+      },
+      {
+        "command": "vrpex.addToManifest",
+        "title": "Adicionar ao fxmanifest",
+        "category": "vRPex"
+      },
+      {
+        "command": "vrpex.openManifest",
+        "title": "Abrir fxmanifest do resource",
+        "category": "vRPex",
+        "icon": "$(file-code)"
+      },
+      {
+        "command": "vrpex.insertHeader",
+        "title": "Inserir cabeçalho vRPex (Tunnel/Proxy) neste arquivo",
+        "category": "vRPex"
+      },
+      {
+        "command": "vrpex.goToOtherSide",
+        "title": "Ir para o outro lado (cliente ↔ servidor)",
+        "category": "vRPex",
+        "icon": "$(arrow-swap)"
+      },
+      {
+        "command": "vrpex.createTunnelFunction",
+        "title": "Criar função Tunnel (par cliente ↔ servidor)",
+        "category": "vRPex"
+      },
+      {
+        "command": "vrpex.createProxyFunction",
+        "title": "Criar função Proxy (interface entre resources)",
+        "category": "vRPex"
+      },
+      {
+        "command": "vrpex.createNetEvent",
+        "title": "Criar evento de rede (handler + trigger)",
+        "category": "vRPex"
+      },
+      {
+        "command": "vrpex.createRpc",
+        "title": "Criar RPC (perfil: RegisterRPC/Call)",
+        "category": "vRPex"
+      },
+      {
+        "command": "vrpex.createNuiCallback",
+        "title": "Criar callback NUI (Lua + fetch JS)",
+        "category": "vRPex"
+      },
+      {
+        "command": "vrpex.createExport",
+        "title": "Criar export",
+        "category": "vRPex"
+      },
+      {
+        "command": "vrpex.createCommand",
+        "title": "Criar comando (RegisterCommand com permissão)",
+        "category": "vRPex"
+      },
+      {
+        "command": "vrpex.restartResource",
+        "title": "Reiniciar resource atual",
+        "category": "vRPex",
+        "icon": "$(debug-restart)"
+      },
+      {
+        "command": "vrpex.quickSearch",
+        "title": "Procurar evento / função Tunnel / export / RPC",
+        "category": "vRPex",
+        "icon": "$(search)"
+      },
+      {
+        "command": "vrpex.generateTypes",
+        "title": "Gerar tipos para o Lua Language Server",
+        "category": "vRPex"
+      },
+      {
+        "command": "vrpex.lintWorkspace",
+        "title": "Verificar o workspace inteiro (Problemas)",
+        "category": "vRPex",
+        "icon": "$(checklist)"
+      },
+      {
+        "command": "vrpex.reindex",
+        "title": "Reindexar workspace",
+        "category": "vRPex",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "vrpex.showSideInfo",
+        "title": "Mostrar lado/resource do arquivo atual",
+        "category": "vRPex"
+      },
+      {
+        "command": "vrpex.openLocation",
+        "title": "Abrir local",
+        "category": "vRPex"
+      }
+    ],
+    "submenus": [
+      {
+        "id": "vrpex.editorMenu",
+        "label": "vRPex"
+      },
+      {
+        "id": "vrpex.explorerMenu",
+        "label": "vRPex"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "vrpex.openLocation",
+          "when": "false"
+        },
+        {
+          "command": "vrpex.addToManifest",
+          "when": "editorLangId == lua"
+        }
+      ],
+      "editor/context": [
+        {
+          "submenu": "vrpex.editorMenu",
+          "when": "editorLangId == lua",
+          "group": "1_vrpex"
+        }
+      ],
+      "vrpex.editorMenu": [
+        {
+          "command": "vrpex.goToOtherSide",
+          "group": "1_nav@1"
+        },
+        {
+          "command": "vrpex.openManifest",
+          "group": "1_nav@2"
+        },
+        {
+          "command": "vrpex.createTunnelFunction",
+          "group": "2_create@1"
+        },
+        {
+          "command": "vrpex.createProxyFunction",
+          "group": "2_create@2"
+        },
+        {
+          "command": "vrpex.createNetEvent",
+          "group": "2_create@3"
+        },
+        {
+          "command": "vrpex.createRpc",
+          "group": "2_create@4"
+        },
+        {
+          "command": "vrpex.createNuiCallback",
+          "group": "2_create@5"
+        },
+        {
+          "command": "vrpex.createExport",
+          "group": "2_create@6"
+        },
+        {
+          "command": "vrpex.createCommand",
+          "group": "2_create@7"
+        },
+        {
+          "command": "vrpex.insertHeader",
+          "group": "3_file@1"
+        },
+        {
+          "command": "vrpex.addToManifest",
+          "group": "3_file@2"
+        },
+        {
+          "command": "vrpex.restartResource",
+          "group": "4_run@1"
+        }
+      ],
+      "explorer/context": [
+        {
+          "submenu": "vrpex.explorerMenu",
+          "group": "2_workspace"
+        }
+      ],
+      "vrpex.explorerMenu": [
+        {
+          "command": "vrpex.newResource",
+          "when": "explorerResourceIsFolder",
+          "group": "1@1"
+        },
+        {
+          "command": "vrpex.newScript",
+          "when": "explorerResourceIsFolder",
+          "group": "1@2"
+        },
+        {
+          "command": "vrpex.addToManifest",
+          "when": "resourceExtname == .lua",
+          "group": "1@3"
+        },
+        {
+          "command": "vrpex.restartResource",
+          "group": "2@1"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "vrpex.goToOtherSide",
+          "when": "editorLangId == lua && vrpex.isResourceFile",
+          "group": "navigation@90"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "vrpex.newResource",
+          "when": "view == vrpexResources",
+          "group": "navigation@1"
+        },
+        {
+          "command": "vrpex.quickSearch",
+          "when": "view == vrpexResources || view == vrpexNetwork",
+          "group": "navigation@2"
+        },
+        {
+          "command": "vrpex.lintWorkspace",
+          "when": "view == vrpexResources",
+          "group": "navigation@3"
+        },
+        {
+          "command": "vrpex.reindex",
+          "when": "view == vrpexResources || view == vrpexNetwork",
+          "group": "navigation@4"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "vrpex.goToOtherSide",
+        "key": "ctrl+alt+o",
+        "mac": "cmd+alt+o",
+        "when": "editorLangId == lua"
+      },
+      {
+        "command": "vrpex.openManifest",
+        "key": "ctrl+alt+m",
+        "mac": "cmd+alt+m",
+        "when": "editorLangId == lua"
+      },
+      {
+        "command": "vrpex.createTunnelFunction",
+        "key": "ctrl+alt+t",
+        "mac": "cmd+alt+t",
+        "when": "editorLangId == lua"
+      },
+      {
+        "command": "vrpex.createNetEvent",
+        "key": "ctrl+alt+e",
+        "mac": "cmd+alt+e",
+        "when": "editorLangId == lua"
+      },
+      {
+        "command": "vrpex.createNuiCallback",
+        "key": "ctrl+alt+u",
+        "mac": "cmd+alt+u",
+        "when": "editorLangId == lua"
+      },
+      {
+        "command": "vrpex.restartResource",
+        "key": "ctrl+alt+r",
+        "mac": "cmd+alt+r"
+      },
+      {
+        "command": "vrpex.quickSearch",
+        "key": "ctrl+alt+f",
+        "mac": "cmd+alt+f"
+      },
+      {
+        "command": "vrpex.newScript",
+        "key": "ctrl+alt+n",
+        "mac": "cmd+alt+n"
+      }
+    ],
+    "configuration": {
+      "title": "vRPex",
+      "properties": {
+        "vrpex.coreResource": {
+          "type": "string",
+          "default": "vrp",
+          "description": "Nome do resource do core vRP (de onde saem Tunnel/Proxy/utils)."
+        },
+        "vrpex.ignore": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "**/node_modules/**",
+            "**/oxmysql/**",
+            "**/.git/**",
+            "**/dist/**",
+            "**/stream/**"
+          ],
+          "description": "Globs ignorados na indexação."
+        },
+        "vrpex.newResource.layout": {
+          "type": "string",
+          "enum": [
+            "flat",
+            "folders",
+            "creative"
+          ],
+          "enumDescriptions": [
+            "client.lua / server.lua / config.lua na raiz",
+            "client/main.lua, server/main.lua, shared/config.lua",
+            "client-side/client.lua, server-side/server.lua (estilo creative)"
+          ],
+          "default": "folders",
+          "description": "Organização padrão dos arquivos ao criar um resource."
+        },
+        "vrpex.newResource.fxVersion": {
+          "type": "string",
+          "enum": [
+            "cerulean",
+            "bodacious",
+            "adamant"
+          ],
+          "default": "cerulean",
+          "description": "fx_version usado nos resources novos."
+        },
+        "vrpex.newResource.lua54": {
+          "type": "boolean",
+          "default": true,
+          "description": "Adicionar lua54 'yes' nos resources novos."
+        },
+        "vrpex.newResource.author": {
+          "type": "string",
+          "default": "",
+          "description": "Autor gravado no fxmanifest dos resources novos."
+        },
+        "vrpex.serverVar": {
+          "type": "string",
+          "default": "vSERVER",
+          "description": "Nome da variável do cliente que chama o servidor (Tunnel.getInterface)."
+        },
+        "vrpex.clientVar": {
+          "type": "string",
+          "default": "vCLIENT",
+          "description": "Nome da variável do servidor que chama o cliente (Tunnel.getInterface)."
+        },
+        "vrpex.tunnelTable": {
+          "type": "string",
+          "default": "src",
+          "description": "Nome da tabela local ligada com Tunnel.bindInterface."
+        },
+        "vrpex.restart.command": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Comando para reiniciar o resource (`{resource}` vira o nome). Ex.: `ensure {resource}` (console do FXServer num terminal) ou `ssh vps \"... recarregar.py {resource}\"`."
+        },
+        "vrpex.restart.terminalName": {
+          "type": "string",
+          "default": "vRPex",
+          "description": "Terminal onde o comando de reinício é enviado. Se existir um terminal com esse nome (ex.: o console do FXServer), o comando é digitado nele."
+        },
+        "vrpex.restart.saveBefore": {
+          "type": "boolean",
+          "default": true,
+          "description": "Salvar os arquivos abertos antes de reiniciar."
+        },
+        "vrpex.codeLens": {
+          "type": "boolean",
+          "default": true,
+          "description": "Mostrar contadores (chamadas Tunnel, disparos de evento) acima das funções."
+        },
+        "vrpex.lint.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ativa o lint vRPex (segurança, lado cliente/servidor, fxmanifest)."
+        },
+        "vrpex.lint.scope": {
+          "type": "string",
+          "enum": [
+            "open",
+            "workspace"
+          ],
+          "default": "open",
+          "description": "Verificar só arquivos abertos ou todos os resources do workspace."
+        },
+        "vrpex.lint.rules": {
+          "type": "object",
+          "default": {},
+          "markdownDescription": "Severidade por regra: `error`, `warning`, `info`, `hint` ou `off`. Regras: `side-native`, `vrp-server-fn-in-client`, `tunnel-missing`, `proxy-missing`, `event-no-handler`, `net-event-not-registered`, `source-capture`, `client-trust`, `load-scope-call`, `manifest-missing-file`, `manifest-utils`, `manifest-unlisted`, `bridge-only`, `tunnel-in-project`, `net-event-in-project`.",
+          "additionalProperties": {
+            "type": "string",
+            "enum": [
+              "error",
+              "warning",
+              "info",
+              "hint",
+              "off"
+            ]
+          }
+        },
+        "vrpex.lint.trustedParams": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "user_id",
+            "uid",
+            "userid",
+            "source",
+            "src",
+            "player",
+            "amount",
+            "valor",
+            "quantidade",
+            "qtd",
+            "price",
+            "preco",
+            "money",
+            "dinheiro",
+            "item",
+            "group",
+            "grupo",
+            "perm",
+            "permission"
+          ],
+          "description": "Nomes de parâmetro que disparam o aviso client-trust quando chegam do cliente."
+        },
+        "vrpex.profile.bridgeOnly.prefix": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Perfil de projeto: resources cujo nome começa com este prefixo (ex.: `meu_`) **não podem** chamar o vRP direto; devem usar o resource-ponte. Vazio = desligado."
+        },
+        "vrpex.profile.bridgeOnly.bridges": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Resources-ponte que podem importar o vRP (ex.: meu_bridge)."
+        },
+        "vrpex.profile.bridgeOnly.exempt": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Resources com o prefixo que continuam podendo usar o vRP direto (scripts antigos adaptados). A regra vale para todos os outros."
+        },
+        "vrpex.profile.rpc.enable": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "Perfil de projeto: RPC com rate limit (`exports.<core>:RegisterRPC` no servidor e `exports.<core>:Call` no cliente)."
+        },
+        "vrpex.profile.rpc.resource": {
+          "type": "string",
+          "default": "rpc_core",
+          "description": "Resource que oferece RegisterRPC/Call."
+        },
+        "vrpex.profile.notify": {
+          "type": "string",
+          "default": "TriggerClientEvent(\"Notify\", source, \"${kind}\", \"${text}\", 5000)",
+          "markdownDescription": "Modelo da notificação usada nos geradores (`${kind}`, `${text}`)."
+        },
+        "vrpex.profile.getUserId": {
+          "type": "string",
+          "default": "vRP.getUserId(source)",
+          "markdownDescription": "Expressão usada nos geradores para obter o user_id (ex.: `exports.meu_bridge:GetUserId(source)`)."
+        },
+        "vrpex.profile.hasPermission": {
+          "type": "string",
+          "default": "vRP.hasPermission(user_id, \"${perm}\")",
+          "markdownDescription": "Expressão usada nos geradores para checar permissão."
+        },
+        "vrpex.exportWrappers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "markdownDescription": "Funções locais que embrulham `exports(name, fn)` (detectadas sozinhas quando definidas como `local function ex(name, fn) ... exports(name, fn)`)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node test/run.js",
+    "test:integration": "node test/integration/runTest.js",
+    "package": "vsce package --no-dependencies",
+    "publish:vsce": "vsce publish --no-dependencies",
+    "publish:ovsx": "ovsx publish --no-dependencies"
+  },
+  "devDependencies": {
+    "@vscode/test-electron": "^2.4.1",
+    "@vscode/vsce": "^3.2.1",
+    "ovsx": "^0.10.1"
+  }
+}

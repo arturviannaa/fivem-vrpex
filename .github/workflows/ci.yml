@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Testes unitários
+        run: npm test
+      - name: Testes de integração (VS Code real)
+        if: runner.os == 'Linux'
+        run: xvfb-run -a npm run test:integration
+      - name: Testes de integração (VS Code real)
+        if: runner.os == 'Windows'
+        run: npm run test:integration
+      - name: Empacotar
+        run: npm run package
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: vsix
+          path: '*.vsix'

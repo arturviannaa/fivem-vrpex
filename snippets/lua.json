@@ -1,0 +1,939 @@
+{
+  "vRPex: cabeçalho do servidor": {
+    "prefix": [
+      "vrp-server",
+      "vrpserver"
+    ],
+    "description": "Tunnel/Proxy do servidor (vRP, vRPclient, src, vCLIENT)",
+    "body": [
+      "-----------------------------------------------------------------------------------------------------------------------------------------",
+      "-- VRP",
+      "-----------------------------------------------------------------------------------------------------------------------------------------",
+      "local Tunnel = module(\"${1:vrp}\", \"lib/Tunnel\")",
+      "local Proxy = module(\"${1:vrp}\", \"lib/Proxy\")",
+      "vRP = Proxy.getInterface(\"vRP\")",
+      "vRPclient = Tunnel.getInterface(\"vRP\")",
+      "-----------------------------------------------------------------------------------------------------------------------------------------",
+      "-- CONEXÃO",
+      "-----------------------------------------------------------------------------------------------------------------------------------------",
+      "${3:src} = {}",
+      "Tunnel.bindInterface(\"${2:${TM_DIRECTORY/.*[\\\\\\/]([^\\\\\\/]+)[\\\\\\/](server|server-side|servidor)$|.*[\\\\\\/]([^\\\\\\/]+)$/$1$3/}}\", ${3:src})",
+      "${4:vCLIENT} = Tunnel.getInterface(\"${2}\")",
+      "$0"
+    ]
+  },
+  "vRPex: cabeçalho do cliente": {
+    "prefix": [
+      "vrp-client",
+      "vrpclient"
+    ],
+    "description": "Tunnel/Proxy do cliente (vRP, vRPserver, src, vSERVER)",
+    "body": [
+      "-----------------------------------------------------------------------------------------------------------------------------------------",
+      "-- VRP",
+      "-----------------------------------------------------------------------------------------------------------------------------------------",
+      "local Tunnel = module(\"${1:vrp}\", \"lib/Tunnel\")",
+      "local Proxy = module(\"${1:vrp}\", \"lib/Proxy\")",
+      "vRP = Proxy.getInterface(\"vRP\")",
+      "vRPserver = Tunnel.getInterface(\"vRP\")",
+      "-----------------------------------------------------------------------------------------------------------------------------------------",
+      "-- CONEXÃO",
+      "-----------------------------------------------------------------------------------------------------------------------------------------",
+      "${3:src} = {}",
+      "Tunnel.bindInterface(\"${2:${TM_DIRECTORY/.*[\\\\\\/]([^\\\\\\/]+)[\\\\\\/](client|client-side|cliente)$|.*[\\\\\\/]([^\\\\\\/]+)$/$1$3/}}\", ${3:src})",
+      "${4:vSERVER} = Tunnel.getInterface(\"${2}\")",
+      "$0"
+    ]
+  },
+  "vRPex: module": {
+    "prefix": "vrp-module",
+    "description": "Importa lib do vRP (Tunnel, Proxy, Tools)",
+    "body": [
+      "local ${1|Tunnel,Proxy,Tools|} = module(\"${2:vrp}\", \"lib/${1}\")"
+    ]
+  },
+  "vRPex: Tunnel.bindInterface": {
+    "prefix": "vrp-bind",
+    "description": "Expõe funções para o outro lado",
+    "body": [
+      "${1:src} = {}",
+      "Tunnel.bindInterface(\"${2:resource}\", ${1:src})"
+    ]
+  },
+  "vRPex: Tunnel.getInterface": {
+    "prefix": "vrp-tunnel",
+    "description": "Interface Tunnel do outro lado",
+    "body": [
+      "${1|vSERVER,vCLIENT|} = Tunnel.getInterface(\"${2:resource}\")"
+    ]
+  },
+  "vRPex: Proxy.getInterface": {
+    "prefix": "vrp-proxy",
+    "description": "Interface Proxy de outro resource (mesmo lado)",
+    "body": [
+      "${1:vRP} = Proxy.getInterface(\"${2:vRP}\")"
+    ]
+  },
+  "vRPex: Proxy.addInterface": {
+    "prefix": "vrp-proxy-add",
+    "description": "Expõe API para outros resources do mesmo lado",
+    "body": [
+      "${1:API} = {}",
+      "Proxy.addInterface(\"${2:resource}\", ${1:API})",
+      "",
+      "function ${1:API}.${3:nome}(${4})",
+      "\t$0",
+      "end"
+    ]
+  },
+  "vRPex: seção": {
+    "prefix": "vrp-section",
+    "description": "Comentário de seção no padrão vRPex",
+    "body": [
+      "-----------------------------------------------------------------------------------------------------------------------------------------",
+      "-- ${1:TITULO}",
+      "-----------------------------------------------------------------------------------------------------------------------------------------",
+      "$0"
+    ]
+  },
+  "vRPex: função de servidor (Tunnel, validada)": {
+    "prefix": [
+      "vrp-fn-server",
+      "srcfn"
+    ],
+    "description": "Função chamada pelo cliente: captura source, pega user_id, valida",
+    "body": [
+      "-----------------------------------------------------------------------------------------------------------------------------------------",
+      "-- ${1/(.*)/${1:/upcase}/}",
+      "-----------------------------------------------------------------------------------------------------------------------------------------",
+      "function ${2:src}.${1:nome}(${3})",
+      "\tlocal source = source",
+      "\tlocal user_id = vRP.getUserId(source)",
+      "\tif not user_id then return end",
+      "\t-- TODO: validar argumentos: o cliente pode mandar qualquer coisa",
+      "\t$0",
+      "\treturn true",
+      "end"
+    ]
+  },
+  "vRPex: função de cliente (Tunnel)": {
+    "prefix": "vrp-fn-client",
+    "description": "Função chamada pelo servidor via vCLIENT.nome(source, ...)",
+    "body": [
+      "function ${2:src}.${1:nome}(${3})",
+      "\t$0",
+      "end"
+    ]
+  },
+  "vRPex: chamar servidor": {
+    "prefix": "vrp-call-server",
+    "description": "vSERVER.funcao(...) com retorno",
+    "body": [
+      "local ${3:result} = ${1:vSERVER}.${2:nome}($4)"
+    ]
+  },
+  "vRPex: chamar cliente": {
+    "prefix": "vrp-call-client",
+    "description": "vCLIENT.funcao(source, ...)",
+    "body": [
+      "${1:vCLIENT}.${2:_}${3:nome}(${4:source}$5)"
+    ]
+  },
+  "vRPex: user_id": {
+    "prefix": [
+      "vrp-userid",
+      "uid"
+    ],
+    "description": "local user_id = vRP.getUserId(source)",
+    "body": [
+      "local user_id = vRP.getUserId(${1:source})",
+      "if not user_id then return end",
+      "$0"
+    ]
+  },
+  "vRPex: source do user_id": {
+    "prefix": "vrp-source",
+    "description": "vRP.getUserSource",
+    "body": [
+      "local ${1:nsource} = vRP.getUserSource(${2:user_id})",
+      "if not ${1:nsource} then return end"
+    ]
+  },
+  "vRPex: identidade": {
+    "prefix": "vrp-identity",
+    "description": "vRP.getUserIdentity",
+    "body": [
+      "local identity = vRP.getUserIdentity(${1:user_id})",
+      "if identity then",
+      "\tlocal nome = identity.name .. \" \" .. identity.firstname",
+      "\t$0",
+      "end"
+    ]
+  },
+  "vRPex: permissão (guarda)": {
+    "prefix": [
+      "vrp-perm",
+      "hasperm"
+    ],
+    "description": "Sai se não tiver a permissão",
+    "body": [
+      "if not vRP.hasPermission(${1:user_id}, \"${2:admin.permissao}\") then",
+      "\tTriggerClientEvent(\"Notify\", source, \"negado\", \"${3:Sem permissão.}\", 5000)",
+      "\treturn",
+      "end",
+      "$0"
+    ]
+  },
+  "vRPex: grupo": {
+    "prefix": "vrp-group",
+    "description": "Adicionar/remover grupo",
+    "body": [
+      "vRP.${1|addUserGroup,removeUserGroup|}(${2:user_id}, \"${3:grupo}\")"
+    ]
+  },
+  "vRPex: todos com permissão": {
+    "prefix": "vrp-users-perm",
+    "description": "Itera jogadores online com a permissão",
+    "body": [
+      "for _, ${1:uid} in pairs(vRP.getUsersByPermission(\"${2:policia.permissao}\")) do",
+      "\tlocal ${3:nsource} = vRP.getUserSource(${1:uid})",
+      "\tif ${3:nsource} then",
+      "\t\t$0",
+      "\tend",
+      "end"
+    ]
+  },
+  "vRPex: jogadores online": {
+    "prefix": "vrp-users",
+    "description": "Itera vRP.getUsers()",
+    "body": [
+      "for ${1:uid}, ${2:nsource} in pairs(vRP.getUsers()) do",
+      "\t$0",
+      "end"
+    ]
+  },
+  "vRPex: cobrar (carteira + banco)": {
+    "prefix": [
+      "vrp-pay",
+      "trypayment"
+    ],
+    "description": "tryFullPayment com notificação",
+    "body": [
+      "if vRP.${1|tryFullPayment,tryPayment|}(${2:user_id}, ${3:valor}) then",
+      "\tTriggerClientEvent(\"Notify\", source, \"sucesso\", \"Pagou <b>$\" .. vRP.format(${3:valor}) .. \"</b>.\", 5000)",
+      "\t$0",
+      "else",
+      "\tTriggerClientEvent(\"Notify\", source, \"negado\", \"Dinheiro insuficiente.\", 5000)",
+      "end"
+    ]
+  },
+  "vRPex: dar dinheiro": {
+    "prefix": "vrp-givemoney",
+    "description": "giveMoney / giveBankMoney",
+    "body": [
+      "vRP.${1|giveMoney,giveBankMoney|}(${2:user_id}, ${3:valor})"
+    ]
+  },
+  "vRPex: tirar item": {
+    "prefix": [
+      "vrp-takeitem",
+      "trygetitem"
+    ],
+    "description": "tryGetInventoryItem com notificação",
+    "body": [
+      "if vRP.tryGetInventoryItem(${1:user_id}, \"${2:item}\", ${3:1}) then",
+      "\t$0",
+      "else",
+      "\tTriggerClientEvent(\"Notify\", source, \"negado\", \"Você não tem <b>${3:1}x ${2:item}</b>.\", 5000)",
+      "end"
+    ]
+  },
+  "vRPex: dar item (com peso)": {
+    "prefix": [
+      "vrp-giveitem",
+      "giveitem"
+    ],
+    "description": "Confere peso antes de dar",
+    "body": [
+      "if vRP.getInventoryWeight(${1:user_id}) + vRP.getItemWeight(\"${2:item}\") * ${3:1} <= vRP.getInventoryMaxWeight(${1:user_id}) then",
+      "\tvRP.giveInventoryItem(${1:user_id}, \"${2:item}\", ${3:1})",
+      "\t$0",
+      "else",
+      "\tTriggerClientEvent(\"Notify\", source, \"negado\", \"Mochila cheia.\", 5000)",
+      "end"
+    ]
+  },
+  "vRPex: quantidade de item": {
+    "prefix": "vrp-itemamount",
+    "description": "getInventoryItemAmount",
+    "body": [
+      "local ${1:qtd} = vRP.getInventoryItemAmount(${2:user_id}, \"${3:item}\")"
+    ]
+  },
+  "vRPex: request (sim/não)": {
+    "prefix": [
+      "vrp-request",
+      "request"
+    ],
+    "description": "Pergunta ao jogador (bloqueia)",
+    "body": [
+      "if vRP.request(${1:source}, \"${2:Deseja continuar?}\", ${3:30}) then",
+      "\t$0",
+      "end"
+    ]
+  },
+  "vRPex: prompt": {
+    "prefix": [
+      "vrp-prompt",
+      "prompt"
+    ],
+    "description": "Caixa de texto (bloqueia)",
+    "body": [
+      "local ${1:texto} = vRP.prompt(${2:source}, \"${3:Título}\", \"${4}\")",
+      "if ${1:texto} == \"\" then return end",
+      "$0"
+    ]
+  },
+  "vRPex: notificação": {
+    "prefix": [
+      "vrp-notify",
+      "notify"
+    ],
+    "description": "TriggerClientEvent(\"Notify\")",
+    "body": [
+      "TriggerClientEvent(\"Notify\", ${1:source}, \"${2|sucesso,negado,aviso,importante|}\", \"${3:mensagem}\", ${4:5000})"
+    ]
+  },
+  "vRPex: notificação (cliente)": {
+    "prefix": "vrp-notify-client",
+    "description": "Notify chamado no cliente",
+    "body": [
+      "TriggerEvent(\"Notify\", \"${1|sucesso,negado,aviso,importante|}\", \"${2:mensagem}\", ${3:5000})"
+    ]
+  },
+  "vRPex: jogador mais próximo": {
+    "prefix": [
+      "vrp-nearest",
+      "nplayer"
+    ],
+    "description": "vRPclient.getNearestPlayer",
+    "body": [
+      "local ${1:nplayer} = vRPclient.getNearestPlayer(${2:source}, ${3:2})",
+      "if not ${1:nplayer} then",
+      "\tTriggerClientEvent(\"Notify\", ${2:source}, \"negado\", \"Ninguém por perto.\", 5000)",
+      "\treturn",
+      "end",
+      "local ${4:nuser_id} = vRP.getUserId(${1:nplayer})",
+      "$0"
+    ]
+  },
+  "vRPex: animação": {
+    "prefix": "vrp-anim",
+    "description": "vRPclient._playAnim",
+    "body": [
+      "vRPclient._playAnim(${1:source}, ${2|true,false|}, {{\"${3:dict}\", \"${4:anim}\"}}, ${5|true,false|})"
+    ]
+  },
+  "vRPex: parar animação": {
+    "prefix": "vrp-stopanim",
+    "description": "vRPclient._stopAnim",
+    "body": [
+      "vRPclient._stopAnim(${1:source}, ${2|false,true|})"
+    ]
+  },
+  "vRPex: prepare + query": {
+    "prefix": [
+      "vrp-prepare",
+      "prepare"
+    ],
+    "description": "Query nomeada do vRP",
+    "body": [
+      "vRP._prepare(\"${1:resource}/${2:nome}\", \"${3:SELECT * FROM tabela WHERE user_id = @user_id}\")",
+      "$0"
+    ]
+  },
+  "vRPex: query": {
+    "prefix": [
+      "vrp-query",
+      "query"
+    ],
+    "description": "Executa query preparada (bloqueia)",
+    "body": [
+      "local ${1:rows} = vRP.query(\"${2:resource/nome}\", { ${3:user_id = user_id} })",
+      "if #${1:rows} > 0 then",
+      "\t$0",
+      "end"
+    ]
+  },
+  "vRPex: execute": {
+    "prefix": [
+      "vrp-execute",
+      "execute"
+    ],
+    "description": "Executa sem retorno de linhas",
+    "body": [
+      "vRP.execute(\"${1:resource/nome}\", { ${2:user_id = user_id} })"
+    ]
+  },
+  "vRPex: udata (json)": {
+    "prefix": [
+      "vrp-udata",
+      "udata"
+    ],
+    "description": "Lê/grava dado do usuário em JSON",
+    "body": [
+      "local ${1:dados} = json.decode(vRP.getUData(${2:user_id}, \"${3:chave}\")) or {}",
+      "$0",
+      "vRP.setUData(${2:user_id}, \"${3:chave}\", json.encode(${1:dados}))"
+    ]
+  },
+  "vRPex: sdata (json)": {
+    "prefix": [
+      "vrp-sdata",
+      "sdata"
+    ],
+    "description": "Lê/grava dado do servidor em JSON",
+    "body": [
+      "local ${1:dados} = json.decode(vRP.getSData(\"${2:chave}\")) or {}",
+      "$0",
+      "vRP.setSData(\"${2:chave}\", json.encode(${1:dados}))"
+    ]
+  },
+  "vRPex: vRP:playerSpawn": {
+    "prefix": [
+      "vrp-spawn",
+      "playerspawn"
+    ],
+    "description": "Jogador nasceu",
+    "body": [
+      "AddEventHandler(\"vRP:playerSpawn\", function(user_id, source, first_spawn)",
+      "\t$0",
+      "end)"
+    ]
+  },
+  "vRPex: vRP:playerLeave": {
+    "prefix": [
+      "vrp-leave",
+      "playerleave"
+    ],
+    "description": "Jogador saiu",
+    "body": [
+      "AddEventHandler(\"vRP:playerLeave\", function(user_id, source)",
+      "\t$0",
+      "end)"
+    ]
+  },
+  "vRPex: vRP:playerJoin": {
+    "prefix": "vrp-join",
+    "description": "Jogador entrou (antes do cliente carregar)",
+    "body": [
+      "AddEventHandler(\"vRP:playerJoin\", function(user_id, source, name)",
+      "\t$0",
+      "end)"
+    ]
+  },
+  "vRPex: vRP:playerJoinGroup": {
+    "prefix": "vrp-joingroup",
+    "description": "Entrou num grupo",
+    "body": [
+      "AddEventHandler(\"vRP:playerJoinGroup\", function(user_id, group, gtype)",
+      "\t$0",
+      "end)"
+    ]
+  },
+  "vRPex: comando com permissão": {
+    "prefix": [
+      "vrp-command",
+      "cmd"
+    ],
+    "description": "RegisterCommand no servidor com checagem de permissão",
+    "body": [
+      "RegisterCommand(\"${1:comando}\", function(source, args, rawCommand)",
+      "\tlocal user_id = vRP.getUserId(source)",
+      "\tif not user_id or not vRP.hasPermission(user_id, \"${2:admin.permissao}\") then return end",
+      "\t$0",
+      "end)"
+    ]
+  },
+  "vRPex: cooldown por user_id": {
+    "prefix": [
+      "vrp-cooldown",
+      "cooldown"
+    ],
+    "description": "Cooldown no servidor (anti-spam)",
+    "body": [
+      "local ${1:cooldown} = {}",
+      "",
+      "-- dentro do handler:",
+      "if (${1:cooldown}[user_id] or 0) > os.time() then",
+      "\tTriggerClientEvent(\"Notify\", source, \"negado\", \"Aguarde \" .. (${1:cooldown}[user_id] - os.time()) .. \" segundos.\", 5000)",
+      "\treturn",
+      "end",
+      "${1:cooldown}[user_id] = os.time() + ${2:10}"
+    ]
+  },
+  "vRPex: distância no servidor": {
+    "prefix": [
+      "vrp-distance",
+      "distance"
+    ],
+    "description": "Confere distância do jogador a um ponto (OneSync)",
+    "body": [
+      "local ${1:coords} = GetEntityCoords(GetPlayerPed(source))",
+      "if #(${1:coords} - vector3(${2:x}, ${3:y}, ${4:z})) > ${5:5.0} then",
+      "\treturn -- longe demais: possível trapaça",
+      "end",
+      "$0"
+    ]
+  },
+  "vRPex: validar número do cliente": {
+    "prefix": [
+      "vrp-validate",
+      "validar"
+    ],
+    "description": "Valida número inteiro vindo do cliente",
+    "body": [
+      "${1:amount} = parseInt(${1:amount})",
+      "if ${1:amount} <= 0 or ${1:amount} > ${2:1000} then return end",
+      "$0"
+    ]
+  },
+  "vRPex: validar string do cliente": {
+    "prefix": "vrp-validate-str",
+    "description": "Valida string vinda do cliente",
+    "body": [
+      "if type(${1:texto}) ~= \"string\" or #${1:texto} == 0 or #${1:texto} > ${2:64} then return end",
+      "${1:texto} = sanitizeString(${1:texto}, \"${3:abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 }\", true)"
+    ]
+  },
+  "FiveM: thread": {
+    "prefix": [
+      "fx-thread",
+      "thread"
+    ],
+    "description": "CreateThread com espera dinâmica",
+    "body": [
+      "CreateThread(function()",
+      "\twhile true do",
+      "\t\tlocal idle = ${1:1000}",
+      "\t\t$0",
+      "\t\tWait(idle)",
+      "\tend",
+      "end)"
+    ]
+  },
+  "FiveM: thread de proximidade": {
+    "prefix": [
+      "fx-near",
+      "nearthread"
+    ],
+    "description": "Marker + tecla E perto de um ponto",
+    "body": [
+      "CreateThread(function()",
+      "\tlocal pos = vector3(${1:0.0}, ${2:0.0}, ${3:0.0})",
+      "\twhile true do",
+      "\t\tlocal idle = 1000",
+      "\t\tlocal ped = PlayerPedId()",
+      "\t\tlocal dist = #(GetEntityCoords(ped) - pos)",
+      "\t\tif dist <= 10.0 then",
+      "\t\t\tidle = 4",
+      "\t\t\tDrawMarker(27, pos.x, pos.y, pos.z - 0.97, 0, 0, 0, 0, 0, 0, 1.0, 1.0, 0.5, 255, 255, 255, 120, false, false, 2, false)",
+      "\t\t\tif dist <= 1.5 and IsControlJustPressed(0, 38) then",
+      "\t\t\t\t$0",
+      "\t\t\tend",
+      "\t\tend",
+      "\t\tWait(idle)",
+      "\tend",
+      "end)"
+    ]
+  },
+  "FiveM: evento de rede (servidor)": {
+    "prefix": [
+      "fx-netevent-server",
+      "netevent"
+    ],
+    "description": "RegisterNetEvent no servidor (cliente hostil)",
+    "body": [
+      "RegisterNetEvent(\"${1:resource:evento}\", function(${2})",
+      "\tlocal source = source",
+      "\tlocal user_id = vRP.getUserId(source)",
+      "\tif not user_id then return end",
+      "\t-- TODO: validar argumentos, distância e cooldown",
+      "\t$0",
+      "end)"
+    ]
+  },
+  "FiveM: evento de rede (cliente)": {
+    "prefix": "fx-netevent-client",
+    "description": "RegisterNetEvent no cliente",
+    "body": [
+      "RegisterNetEvent(\"${1:resource:evento}\", function(${2})",
+      "\t$0",
+      "end)"
+    ]
+  },
+  "FiveM: evento local": {
+    "prefix": [
+      "fx-event",
+      "event"
+    ],
+    "description": "AddEventHandler",
+    "body": [
+      "AddEventHandler(\"${1:evento}\", function(${2})",
+      "\t$0",
+      "end)"
+    ]
+  },
+  "FiveM: TriggerServerEvent": {
+    "prefix": [
+      "fx-tse",
+      "tse"
+    ],
+    "description": "Cliente → servidor",
+    "body": [
+      "TriggerServerEvent(\"${1:resource:evento}\"$2)"
+    ]
+  },
+  "FiveM: TriggerClientEvent": {
+    "prefix": [
+      "fx-tce",
+      "tce"
+    ],
+    "description": "Servidor → cliente (-1 = todos)",
+    "body": [
+      "TriggerClientEvent(\"${1:resource:evento}\", ${2:source}$3)"
+    ]
+  },
+  "FiveM: NUI abrir": {
+    "prefix": "fx-nui-open",
+    "description": "Abre a NUI com foco",
+    "body": [
+      "SetNuiFocus(true, true)",
+      "SendNUIMessage({ action = \"${1:open}\"$2 })"
+    ]
+  },
+  "FiveM: NUI fechar": {
+    "prefix": "fx-nui-close",
+    "description": "Fecha a NUI",
+    "body": [
+      "SetNuiFocus(false, false)",
+      "SendNUIMessage({ action = \"${1:close}\" })"
+    ]
+  },
+  "FiveM: NUI callback": {
+    "prefix": [
+      "fx-nui-callback",
+      "nuicb"
+    ],
+    "description": "RegisterNUICallback",
+    "body": [
+      "RegisterNUICallback(\"${1:nome}\", function(data, cb)",
+      "\t$0",
+      "\tcb({ ok = true })",
+      "end)"
+    ]
+  },
+  "FiveM: NUI mensagem": {
+    "prefix": "fx-nui-message",
+    "description": "SendNUIMessage",
+    "body": [
+      "SendNUIMessage({ action = \"${1:acao}\", ${2:data = data} })"
+    ]
+  },
+  "FiveM: tecla configurável": {
+    "prefix": [
+      "fx-keymapping",
+      "keymap"
+    ],
+    "description": "RegisterKeyMapping + comando",
+    "body": [
+      "RegisterCommand(\"+${1:acao}\", function()",
+      "\t$0",
+      "end)",
+      "RegisterCommand(\"-${1:acao}\", function() end)",
+      "RegisterKeyMapping(\"+${1:acao}\", \"${2:Descrição}\", \"keyboard\", \"${3:E}\")"
+    ]
+  },
+  "FiveM: limpar ao parar o resource": {
+    "prefix": [
+      "fx-stop",
+      "onresourcestop"
+    ],
+    "description": "onResourceStop do próprio resource",
+    "body": [
+      "AddEventHandler(\"onResourceStop\", function(resource)",
+      "\tif resource ~= GetCurrentResourceName() then return end",
+      "\t$0",
+      "end)"
+    ]
+  },
+  "FiveM: ao iniciar o resource": {
+    "prefix": [
+      "fx-start",
+      "onresourcestart"
+    ],
+    "description": "onResourceStart do próprio resource",
+    "body": [
+      "AddEventHandler(\"onResourceStart\", function(resource)",
+      "\tif resource ~= GetCurrentResourceName() then return end",
+      "\t$0",
+      "end)"
+    ]
+  },
+  "FiveM: playerDropped": {
+    "prefix": [
+      "fx-dropped",
+      "playerdropped"
+    ],
+    "description": "Limpeza quando o jogador sai",
+    "body": [
+      "AddEventHandler(\"playerDropped\", function(reason)",
+      "\tlocal source = source",
+      "\t$0",
+      "end)"
+    ]
+  },
+  "FiveM: carregar modelo": {
+    "prefix": [
+      "fx-loadmodel",
+      "loadmodel"
+    ],
+    "description": "RequestModel com espera",
+    "body": [
+      "local ${1:model} = GetHashKey(\"${2:adder}\")",
+      "RequestModel(${1:model})",
+      "while not HasModelLoaded(${1:model}) do Wait(10) end",
+      "$0",
+      "SetModelAsNoLongerNeeded(${1:model})"
+    ]
+  },
+  "FiveM: carregar animação": {
+    "prefix": [
+      "fx-loadanim",
+      "loadanim"
+    ],
+    "description": "RequestAnimDict com espera",
+    "body": [
+      "RequestAnimDict(\"${1:dict}\")",
+      "while not HasAnimDictLoaded(\"${1:dict}\") do Wait(10) end",
+      "TaskPlayAnim(PlayerPedId(), \"${1:dict}\", \"${2:anim}\", 8.0, -8.0, -1, ${3:49}, 0, false, false, false)"
+    ]
+  },
+  "FiveM: texto 3D": {
+    "prefix": [
+      "fx-text3d",
+      "drawtext3d"
+    ],
+    "description": "Função DrawText3D",
+    "body": [
+      "local function DrawText3D(x, y, z, text)",
+      "\tlocal onScreen, _x, _y = World3dToScreen2d(x, y, z)",
+      "\tif not onScreen then return end",
+      "\tSetTextFont(4)",
+      "\tSetTextScale(0.35, 0.35)",
+      "\tSetTextColour(255, 255, 255, 215)",
+      "\tSetTextCentre(true)",
+      "\tBeginTextCommandDisplayText(\"STRING\")",
+      "\tAddTextComponentSubstringPlayerName(text)",
+      "\tEndTextCommandDisplayText(_x, _y)",
+      "end"
+    ]
+  },
+  "FiveM: blip": {
+    "prefix": [
+      "fx-blip",
+      "blip"
+    ],
+    "description": "Blip fixo no mapa",
+    "body": [
+      "local ${1:blip} = AddBlipForCoord(${2:0.0}, ${3:0.0}, ${4:0.0})",
+      "SetBlipSprite(${1:blip}, ${5:1})",
+      "SetBlipColour(${1:blip}, ${6:2})",
+      "SetBlipScale(${1:blip}, 0.7)",
+      "SetBlipAsShortRange(${1:blip}, true)",
+      "BeginTextCommandSetBlipName(\"STRING\")",
+      "AddTextComponentString(\"${7:Nome}\")",
+      "EndTextCommandSetBlipName(${1:blip})"
+    ]
+  },
+  "FiveM: statebag": {
+    "prefix": [
+      "fx-statebag",
+      "statebag"
+    ],
+    "description": "AddStateBagChangeHandler",
+    "body": [
+      "AddStateBagChangeHandler(\"${1:chave}\", nil, function(bagName, key, value, _, replicated)",
+      "\tlocal entity = GetEntityFromStateBagName(bagName)",
+      "\tif entity == 0 then return end",
+      "\t$0",
+      "end)"
+    ]
+  },
+  "FiveM: export": {
+    "prefix": [
+      "fx-export",
+      "export"
+    ],
+    "description": "exports(\"Nome\", function)",
+    "body": [
+      "exports(\"${1:Nome}\", function(${2})",
+      "\t$0",
+      "end)"
+    ]
+  },
+  "FiveM: usar export": {
+    "prefix": "fx-use-export",
+    "description": "exports.resource:Nome()",
+    "body": [
+      "exports.${1:resource}:${2:Nome}($3)"
+    ]
+  },
+  "FiveM: veículo no servidor (OneSync)": {
+    "prefix": [
+      "fx-vehicle-server",
+      "spawnveh"
+    ],
+    "description": "Cria veículo no servidor (CreateVehicleServerSetter)",
+    "body": [
+      "local ${1:veh} = CreateVehicleServerSetter(GetHashKey(\"${2:adder}\"), \"automobile\", ${3:x}, ${4:y}, ${5:z}, ${6:h})",
+      "while not DoesEntityExist(${1:veh}) do Wait(0) end",
+      "local ${7:netId} = NetworkGetNetworkIdFromEntity(${1:veh})",
+      "SetVehicleNumberPlateText(${1:veh}, \"${8:PLACA}\")",
+      "$0"
+    ]
+  },
+  "FiveM: promise": {
+    "prefix": [
+      "fx-promise",
+      "promise"
+    ],
+    "description": "promise + Citizen.Await",
+    "body": [
+      "local p = promise.new()",
+      "${1:-- algo assíncrono}",
+      "\tp:resolve(${2:valor})",
+      "local ${3:resultado} = Citizen.Await(p)"
+    ]
+  },
+  "FiveM: convar": {
+    "prefix": "fx-convar",
+    "description": "GetConvar",
+    "body": [
+      "local ${1:valor} = GetConvar(\"${2:nome}\", \"${3:padrao}\")"
+    ]
+  },
+  "FiveM: debug print": {
+    "prefix": [
+      "fx-print",
+      "dprint"
+    ],
+    "description": "print com nome do resource e cor",
+    "body": [
+      "print((\"^3[%s]^7 ${1:%s}\"):format(GetCurrentResourceName(), ${2:valor}))"
+    ]
+  },
+  "oxmysql: query": {
+    "prefix": [
+      "ox-query",
+      "mysql-query"
+    ],
+    "description": "MySQL.query.await (precisa de @oxmysql/lib/MySQL.lua)",
+    "body": [
+      "local ${1:rows} = MySQL.query.await(\"${2:SELECT * FROM tabela WHERE id = ?}\", { ${3:id} })"
+    ]
+  },
+  "oxmysql: single": {
+    "prefix": [
+      "ox-single",
+      "mysql-single"
+    ],
+    "description": "Uma linha",
+    "body": [
+      "local ${1:row} = MySQL.single.await(\"${2:SELECT * FROM tabela WHERE id = ? LIMIT 1}\", { ${3:id} })"
+    ]
+  },
+  "oxmysql: scalar": {
+    "prefix": [
+      "ox-scalar",
+      "mysql-scalar"
+    ],
+    "description": "Um valor",
+    "body": [
+      "local ${1:valor} = MySQL.scalar.await(\"${2:SELECT COUNT(*) FROM tabela}\", {})"
+    ]
+  },
+  "oxmysql: insert": {
+    "prefix": [
+      "ox-insert",
+      "mysql-insert"
+    ],
+    "description": "Insert com id",
+    "body": [
+      "local ${1:id} = MySQL.insert.await(\"${2:INSERT INTO tabela (a, b) VALUES (?, ?)}\", { ${3:a}, ${4:b} })"
+    ]
+  },
+  "oxmysql: update": {
+    "prefix": [
+      "ox-update",
+      "mysql-update"
+    ],
+    "description": "Update com linhas afetadas",
+    "body": [
+      "local ${1:affected} = MySQL.update.await(\"${2:UPDATE tabela SET a = ? WHERE id = ?}\", { ${3:a}, ${4:id} })"
+    ]
+  },
+  "oxmysql: transação": {
+    "prefix": [
+      "ox-transaction",
+      "mysql-transaction"
+    ],
+    "description": "Transação",
+    "body": [
+      "local ${1:ok} = MySQL.transaction.await({",
+      "\t{ query = \"${2:UPDATE ...}\", values = { $3 } },",
+      "\t{ query = \"${4:INSERT ...}\", values = { $5 } },",
+      "})"
+    ]
+  },
+  "Perfil: RPC no servidor": {
+    "prefix": [
+      "rpc-server",
+      "profile-rpc"
+    ],
+    "description": "RegisterRPC com rate limit (perfil de projeto)",
+    "body": [
+      "exports.${1:rpc_core}:RegisterRPC(\"${2:resource:acao}\", function(source, args)",
+      "\tlocal user_id = exports.${3:vrp_bridge}:GetUserId(source)",
+      "\tif not user_id then return { ok = false, error = \"sem personagem\" } end",
+      "\t-- TODO: validar args (tipo, distância, permissão, cooldown)",
+      "\t$0",
+      "\treturn { ok = true }",
+      "end, { max = ${4:5}, windowMs = ${5:10000} })"
+    ]
+  },
+  "Perfil: chamar RPC": {
+    "prefix": [
+      "rpc-call",
+      "profile-call"
+    ],
+    "description": "Call do cliente (perfil de projeto)",
+    "body": [
+      "local res = exports.${1:rpc_core}:Call(\"${2:resource:acao}\", { $3 })",
+      "if not res.ok then return end",
+      "$0"
+    ]
+  },
+  "Perfil: user_id pela ponte": {
+    "prefix": [
+      "bridge-userid",
+      "profile-userid"
+    ],
+    "description": "GetUserId pela ponte",
+    "body": [
+      "local user_id = exports.${1:vrp_bridge}:GetUserId(source)",
+      "if not user_id then return end",
+      "$0"
+    ]
+  }
+}

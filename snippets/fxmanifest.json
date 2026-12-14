@@ -1,0 +1,157 @@
+{
+  "fxmanifest vRPex": {
+    "prefix": [
+      "fxmanifest",
+      "fxm"
+    ],
+    "description": "fxmanifest completo de resource vRPex",
+    "body": [
+      "fx_version \"${1|cerulean,bodacious,adamant|}\"",
+      "game \"gta5\"",
+      "lua54 \"yes\"",
+      "",
+      "name \"${2:${TM_DIRECTORY/.*[\\\\\\/]//}}\"",
+      "author \"${3}\"",
+      "description \"${4}\"",
+      "version \"1.0.0\"",
+      "",
+      "dependencies { \"${5:vrp}\" }",
+      "",
+      "shared_scripts {",
+      "\t\"config.lua\",",
+      "}",
+      "",
+      "client_scripts {",
+      "\t\"@${5:vrp}/lib/utils.lua\",",
+      "\t\"client/*.lua\",",
+      "}",
+      "",
+      "server_scripts {",
+      "\t\"@${5:vrp}/lib/utils.lua\",",
+      "\t\"server/*.lua\",",
+      "}",
+      "$0"
+    ]
+  },
+  "fxmanifest com NUI": {
+    "prefix": [
+      "fxmanifest-nui",
+      "fxm-nui"
+    ],
+    "description": "fxmanifest vRPex com NUI",
+    "body": [
+      "fx_version \"cerulean\"",
+      "game \"gta5\"",
+      "lua54 \"yes\"",
+      "",
+      "name \"${1:${TM_DIRECTORY/.*[\\\\\\/]//}}\"",
+      "version \"1.0.0\"",
+      "",
+      "ui_page \"${2:web/index.html}\"",
+      "",
+      "client_scripts {",
+      "\t\"@vrp/lib/utils.lua\",",
+      "\t\"client/*.lua\",",
+      "}",
+      "",
+      "server_scripts {",
+      "\t\"@vrp/lib/utils.lua\",",
+      "\t\"server/*.lua\",",
+      "}",
+      "",
+      "files {",
+      "\t\"web/**/*\",",
+      "}",
+      "$0"
+    ]
+  },
+  "fxmanifest standalone": {
+    "prefix": "fxmanifest-standalone",
+    "description": "fxmanifest sem vRP",
+    "body": [
+      "fx_version \"cerulean\"",
+      "game \"gta5\"",
+      "lua54 \"yes\"",
+      "",
+      "client_script \"${1:client.lua}\"",
+      "server_script \"${2:server.lua}\"",
+      "$0"
+    ]
+  },
+  "fxmanifest: client_scripts": {
+    "prefix": "fx-client-scripts",
+    "description": "Lista de scripts do cliente",
+    "body": [
+      "client_scripts {",
+      "\t\"@vrp/lib/utils.lua\",",
+      "\t\"${1:client/*.lua}\",",
+      "}"
+    ]
+  },
+  "fxmanifest: server_scripts": {
+    "prefix": "fx-server-scripts",
+    "description": "Lista de scripts do servidor",
+    "body": [
+      "server_scripts {",
+      "\t\"@vrp/lib/utils.lua\",",
+      "\t\"${1:server/*.lua}\",",
+      "}"
+    ]
+  },
+  "fxmanifest: shared_scripts": {
+    "prefix": "fx-shared-scripts",
+    "description": "Scripts dos dois lados",
+    "body": [
+      "shared_scripts {",
+      "\t\"${1:config.lua}\",",
+      "}"
+    ]
+  },
+  "fxmanifest: files": {
+    "prefix": "fx-files",
+    "description": "Arquivos enviados ao cliente",
+    "body": [
+      "files {",
+      "\t\"${1:web/**/*}\",",
+      "}"
+    ]
+  },
+  "fxmanifest: dependencies": {
+    "prefix": "fx-deps",
+    "description": "Dependências",
+    "body": [
+      "dependencies { \"${1:vrp}\"$2 }"
+    ]
+  },
+  "fxmanifest: ui_page": {
+    "prefix": "fx-uipage",
+    "description": "Página da NUI",
+    "body": [
+      "ui_page \"${1:web/index.html}\""
+    ]
+  },
+  "fxmanifest: utils do vRP": {
+    "prefix": [
+      "fx-utils",
+      "vrputils"
+    ],
+    "description": "\"@vrp/lib/utils.lua\"",
+    "body": [
+      "\"@${1:vrp}/lib/utils.lua\","
+    ]
+  },
+  "fxmanifest: oxmysql": {
+    "prefix": "fx-oxmysql",
+    "description": "\"@oxmysql/lib/MySQL.lua\"",
+    "body": [
+      "\"@oxmysql/lib/MySQL.lua\","
+    ]
+  },
+  "fxmanifest: data_file": {
+    "prefix": "fx-datafile",
+    "description": "data_file de veículo/handling",
+    "body": [
+      "data_file \"${1|VEHICLE_METADATA_FILE,HANDLING_FILE,CARCOLS_FILE,VEHICLE_VARIATION_FILE,DLCTEXT_FILE|}\" \"${2:data/**/vehicles.meta}\""
+    ]
+  }
+}

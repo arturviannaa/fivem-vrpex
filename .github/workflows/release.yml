@@ -1,0 +1,49 @@
+name: Release
+
+# Crie uma tag vX.Y.Z (igual à "version" do package.json) e faça push:
+#   git tag v1.0.1 && git push origin v1.0.1
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      VSCE_PAT: ${{ secrets.VSCE_PAT }}
+      OVSX_PAT: ${{ secrets.OVSX_PAT }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+
+      - name: Conferir versão da tag
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          PKG="$(node -p "require('./package.json').version")"
+          if [ "$TAG" != "$PKG" ]; then echo "tag v$TAG ≠ package.json $PKG"; exit 1; fi
+
+      - run: npm test
+      - run: xvfb-run -a npm run test:integration
+      - run: npm run package
+
+      - name: Publicar no VS Code Marketplace
+        if: env.VSCE_PAT != ''
+        run: npx vsce publish --no-dependencies --packagePath *.vsix
+
+      - name: Publicar no Open VSX
+        if: env.OVSX_PAT != ''
+        run: npx ovsx publish *.vsix
+
+      - name: Release no GitHub com o .vsix
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NOTES="$(awk -v v="## ${GITHUB_REF_NAME#v}" 'index($0, v)==1{f=1;next} /^## /{if(f)exit} f' CHANGELOG.md)"
+          gh release create "$GITHUB_REF_NAME" *.vsix --title "$GITHUB_REF_NAME" --notes "${NOTES:-Veja o CHANGELOG.md}"
