@@ -1,3 +1,5 @@
+<p align="center"><img src="media/icon.png" width="128" alt="FiveM vRPex"></p>
+
 # FiveM vRPex
 
 [![CI](https://github.com/arturviannaa/fivem-vrpex/actions/workflows/ci.yml/badge.svg)](https://github.com/arturviannaa/fivem-vrpex/actions/workflows/ci.yml)
