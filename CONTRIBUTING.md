@@ -33,4 +33,4 @@ Para depurar: abra a pasta no VS Code e aperte **F5** ("Run Extension") com `tes
 ## Lançar uma versão (mantenedores)
 1. Suba a `version` no `package.json` e mova "Não lançado" do CHANGELOG para `## X.Y.Z — data`.
 2. `git tag vX.Y.Z && git push origin main vX.Y.Z`.
-3. O workflow **Release** testa, publica no Marketplace (`VSCE_PAT`) e no Open VSX (`OVSX_PAT`) e cria a Release com o `.vsix`.
+3. O workflow **Release** testa, publica no Marketplace (Trusted Publishing do publisher `viannadev`, sem token) e no Open VSX (secret `OVSX_PAT`) e cria a Release com o `.vsix`.
